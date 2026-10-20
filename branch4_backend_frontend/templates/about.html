@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}About — Urban Infrastructure Planner{% endblock %}
+
+{% block body %}
+<header id="topbar">
+    <div class="topbar-left">
+        <span class="logo-icon">🏙️</span>
+        <h1>Urban Infrastructure Planner</h1>
+    </div>
+    <nav class="topbar-right">
+        <a href="/" class="nav-link">Dashboard</a>
+        <a href="/about" class="nav-link active">About</a>
+    </nav>
+</header>
+
+<main class="about-page">
+    <section class="about-hero">
+        <h2>About This Platform</h2>
+        <p class="about-subtitle">
+            A GIS-based decision-support system for equitable urban infrastructure planning.
+        </p>
+    </section>
+
+    <div class="about-grid">
+        <div class="about-card">
+            <div class="about-icon">🗺️</div>
+            <h3>Branch 1 — Data & GIS</h3>
+            <p>
+                Acquires administrative boundaries, population data, facility locations
+                (from OpenStreetMap), and road networks.  All layers are cleaned, projected
+                to a common CRS, and enriched via spatial joins using
+                <strong>GeoPandas</strong>, <strong>Shapely</strong>, and <strong>OSMnx</strong>.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <div class="about-icon">🤖</div>
+            <h3>Branch 2 — ML Demand</h3>
+            <p>
+                Builds a zone-level feature matrix (population, density, facility count,
+                facility per capita) and trains both <strong>Linear Regression</strong>
+                and <strong>Random Forest</strong> models to predict future facility demand.
+                The best model is selected by R² score.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <div class="about-icon">📍</div>
+            <h3>Branch 3 — Accessibility</h3>
+            <p>
+                Computes <strong>network-distance</strong> accessibility from every zone
+                centroid to the nearest facility, identifies infrastructure gaps
+                (demand − supply), and ranks zones via a <strong>Multi-Criteria Decision
+                Analysis</strong> (MCDA) priority score with adjustable weights.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <div class="about-icon">🌐</div>
+            <h3>Branch 4 — Dashboard</h3>
+            <p>
+                A <strong>Flask</strong> backend serves REST API endpoints (GeoJSON)
+                consumed by an interactive <strong>Leaflet.js</strong> map.  Users can
+                toggle layers, adjust priority weights in real time, and explore
+                charts powered by <strong>Chart.js</strong>.
+            </p>
+        </div>
+    </div>
+
+    <section class="about-formula">
+        <h3>Priority Score Formula</h3>
+        <div class="formula-box">
+            <p>
+                <strong>Priority<sub>i</sub></strong> =
+                <em>w<sub>d</sub></em> · D̂<sub>i</sub> +
+                <em>w<sub>g</sub></em> · Ĝ<sub>i</sub> +
+                <em>w<sub>a</sub></em> · (1 − Â<sub>i</sub>)
+            </p>
+            <ul>
+                <li><strong>D̂</strong> — normalised predicted demand</li>
+                <li><strong>Ĝ</strong> — normalised infrastructure gap</li>
+                <li><strong>Â</strong> — normalised accessibility (inverted: low access → high priority)</li>
+                <li><em>w<sub>d</sub> + w<sub>g</sub> + w<sub>a</sub> = 1.0</em></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="about-tech">
+        <h3>Technology Stack</h3>
+        <div class="tech-tags">
+            <span class="tech-tag">Python</span>
+            <span class="tech-tag">GeoPandas</span>
+            <span class="tech-tag">OSMnx</span>
+            <span class="tech-tag">Shapely</span>
+            <span class="tech-tag">scikit-learn</span>
+            <span class="tech-tag">NetworkX</span>
+            <span class="tech-tag">Flask</span>
+            <span class="tech-tag">Leaflet.js</span>
+            <span class="tech-tag">Chart.js</span>
+        </div>
+    </section>
+</main>
+{% endblock %}

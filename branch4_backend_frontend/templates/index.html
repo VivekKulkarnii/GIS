@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block title %}Urban Infrastructure Planner — Dashboard{% endblock %}
+
+{% block body %}
+<!-- ═══ Top Nav Bar ═══ -->
+<header id="topbar">
+    <div class="topbar-left">
+        <span class="logo-icon">🏙️</span>
+        <h1>Urban Infrastructure Planner</h1>
+    </div>
+    <nav class="topbar-right">
+        <a href="/" class="nav-link active">Dashboard</a>
+        <a href="/about" class="nav-link">About</a>
+    </nav>
+</header>
+
+<main id="app">
+    <!-- ═══ Sidebar Controls ═══ -->
+    <aside id="sidebar">
+        <div class="sidebar-section">
+            <h3 class="section-title">🎯 Analysis Controls</h3>
+
+            <label class="control-label" for="select-facility">Facility Type</label>
+            <select id="select-facility" class="control-select">
+                <option value="healthcare" selected>🏥 Healthcare</option>
+                <option value="education">🏫 Education</option>
+                <option value="transport">🚏 Transport</option>
+            </select>
+
+            <label class="control-label" for="select-city">City</label>
+            <select id="select-city" class="control-select">
+                <option value="Bangalore, India" selected>Bangalore</option>
+            </select>
+        </div>
+
+        <div class="sidebar-section">
+            <h3 class="section-title">📊 Map Layers</h3>
+            <label class="toggle-label">
+                <input type="checkbox" id="toggle-zones" checked>
+                <span class="toggle-text">Priority Zones</span>
+            </label>
+            <label class="toggle-label">
+                <input type="checkbox" id="toggle-facilities" checked>
+                <span class="toggle-text">Existing Facilities</span>
+            </label>
+            <label class="toggle-label">
+                <input type="checkbox" id="toggle-recommendations" checked>
+                <span class="toggle-text">Recommended Sites</span>
+            </label>
+        </div>
+
+        <div class="sidebar-section">
+            <h3 class="section-title">⚖️ Priority Weights</h3>
+
+            <label class="slider-label">
+                Demand: <span id="val-demand">0.40</span>
+            </label>
+            <input type="range" id="weight-demand" class="slider"
+                   min="0" max="100" value="40">
+
+            <label class="slider-label">
+                Gap: <span id="val-gap">0.35</span>
+            </label>
+            <input type="range" id="weight-gap" class="slider"
+                   min="0" max="100" value="35">
+
+            <label class="slider-label">
+                Accessibility: <span id="val-access">0.25</span>
+            </label>
+            <input type="range" id="weight-access" class="slider"
+                   min="0" max="100" value="25">
+
+            <button id="btn-analyze" class="btn-primary">
+                <span class="btn-icon">⚡</span> Re-Analyze
+            </button>
+        </div>
+
+        <div class="sidebar-section legend-section">
+            <h3 class="section-title">🗺️ Legend</h3>
+            <div class="legend">
+                <div class="legend-item">
+                    <span class="legend-color" style="background:#2ecc71"></span>
+                    Low Priority
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background:#f1c40f"></span>
+                    Medium Priority
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background:#e67e22"></span>
+                    High Priority
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background:#e74c3c"></span>
+                    Critical Priority
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot facility"></span>
+                    Existing Facility
+                </div>
+                <div class="legend-item">
+                    <span class="legend-dot recommendation"></span>
+                    Recommended Site
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ═══ Map + Bottom Panels ═══ -->
+    <div id="content">
+        <!-- Stats Bar -->
+        <div id="stats-bar">
+            <div class="stat-card" id="stat-pop">
+                <div class="stat-value">—</div>
+                <div class="stat-label">Total Population</div>
+            </div>
+            <div class="stat-card" id="stat-zones">
+                <div class="stat-value">—</div>
+                <div class="stat-label">Zones</div>
+            </div>
+            <div class="stat-card" id="stat-facilities">
+                <div class="stat-value">—</div>
+                <div class="stat-label">Facilities</div>
+            </div>
+            <div class="stat-card" id="stat-access">
+                <div class="stat-value">—</div>
+                <div class="stat-label">Avg Accessibility</div>
+            </div>
+            <div class="stat-card" id="stat-recommendations">
+                <div class="stat-value">—</div>
+                <div class="stat-label">Recommendations</div>
+            </div>
+        </div>
+
+        <!-- Leaflet Map -->
+        <div id="map"></div>
+
+        <!-- Charts Panel -->
+        <div id="charts-panel">
+            <button id="charts-toggle" class="charts-toggle-btn">
+                📈 Charts <span class="chevron">▲</span>
+            </button>
+            <div id="charts-container" class="charts-hidden">
+                <div class="chart-card">
+                    <h4>Priority Score Distribution</h4>
+                    <canvas id="chart-priority"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h4>Demand vs Supply (Top 15)</h4>
+                    <canvas id="chart-demand-supply"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h4>Accessibility Overview</h4>
+                    <canvas id="chart-accessibility"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Loading Overlay -->
+<div id="loading-overlay" class="hidden">
+    <div class="spinner"></div>
+    <p>Crunching spatial data…</p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+<script src="{{ url_for('static', filename='js/controls.js') }}"></script>
+{% endblock %}
